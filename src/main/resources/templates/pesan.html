@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoRent Admin - Pesan Contact</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+    <style>
+      /* Hanya override minor untuk pesan/contact page */
+
+      /* Table dark mode sesuai tema */
+      .message-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .message-table th,
+      .message-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-main);
+      }
+
+      .message-table th {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      .message-table tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.02);
+      }
+
+      .message-table tr:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Judul halaman */
+      .main-content h2 {
+        color: var(--text-main);
+      }
+
+      /* Sidebar highlight */
+      .sidebar a.active {
+        background-color: rgba(99, 102, 241, 0.1);
+        color: #fff;
+        border-left: 3px solid var(--primary-color);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h1>GoRent Admin</h1>
+
+      <a th:href="@{/index2}">Dashboard</a>
+
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Kendaraan</a>
+        <div class="dropdown-content">
+          <a th:href="@{/Mobil}">Kelola Mobil</a>
+          <a th:href="@{/Motor}">Kelola Motor</a>
+          <a th:href="@{/Bus}">Kelola Bus</a>
+          <a th:href="@{/kendaraan}">Kelola Semua Kendaraan</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Pengguna</a>
+        <div class="dropdown-content">
+          <a th:href="@{/pengelola}">Kelola Pengelola</a>
+          <a th:href="@{/penyewa}">Kelola Penyewa</a>
+          <a th:href="@{/aktor}">Kelola Semua Akun</a>
+        </div>
+      </div>
+
+      <a th:href="@{/transaksi}">Kelola Transaksi</a>
+      <a th:href="@{/pesan}" class="active">Kelola Pesan</a>
+      <a th:href="@{/login}">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2>Daftar Pesan Contact</h2>
+
+      <div class="table-container">
+        <table class="message-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Email</th>
+              <th>Pesan</th>
+            </tr>
+          </thead>
+          <tbody th:each="msg, stat : ${messages}">
+            <tr>
+              <td th:text="${stat.count}"></td>
+              <td th:text="${msg.name}"></td>
+              <td th:text="${msg.email}"></td>
+              <td th:text="${msg.message}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".dropdown-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>

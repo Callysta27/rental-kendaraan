@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Penyewa</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h1>GoRent Admin</h1>
+
+      <a href="#">Dashboard</a>
+
+      <!-- Dropdown Kendaraan -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Kendaraan</a>
+        <div class="dropdown-content">
+          <a th:href="@{/Mobil}">Kelola Mobil</a>
+          <a th:href="@{/Motor}">Kelola Motor</a>
+          <a th:href="@{/Bus}">Kelola Bus</a>
+          <a th:href="@{/kendaraan}">Kelola Semua Kendaraan</a>
+        </div>
+      </div>
+
+      <!-- Dropdown Pengguna -->
+      <div class="dropdown">
+        <a th:href="@{/index2}" class="dropdown-btn">Kelola Pengguna</a>
+        <div class="dropdown-content">
+          <a th:href="@{/pengelola}">Kelola Pengelola</a>
+          <a th:href="@{/penyewa}" class="active">Kelola Penyewa</a>
+          <a th:href="@{/aktor}">Kelola Semua Akun</a>
+        </div>
+      </div>
+      
+      <a th:href="@{/transaksi}">Kelola Transaksi</a>
+      <a th:href="@{/contact/pesan}">Kelola Pesan</a>
+      <a th:href="@{/login}">Logout</a>
+    </div>
+
+    <div class="container">
+      <!-- TABEL DAFTAR PENYEWA -->
+      <div class="table-container">
+        <h2>Daftar Penyewa</h2>
+        <table id="penyewaTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Lengkap</th>
+              <th>Username</th>
+              <th>Status Sewa</th>
+            </tr>
+          </thead>
+          <tbody th:each="d, iterStat : ${penyewaList}">
+            <tr>
+              <td th:text="${iterStat.count}"></td>
+              <td th:text="${d.nama}"></td>
+              <td th:text="${d.username}"></td>
+              <td th:text="${d.statusSewa}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll(".dropdown-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>

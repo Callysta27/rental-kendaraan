@@ -1,0 +1,142 @@
+/* =========================================
+   Layout Utama Halaman Booking
+   ========================================= */
+.booking-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* =========================================
+   Kolom Kiri – Tabel Kendaraan
+   ========================================= */
+.vehicle-table {
+  flex: 1;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px; /* Sedikit lebih bulat */
+  /* Shadow biru lembut */
+  box-shadow: 0 10px 30px rgba(0, 114, 255, 0.1); 
+  border: 1px solid #e6f2ff;
+}
+
+.vehicle-table h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #0072ff; /* Judul Biru */
+  font-weight: 700;
+}
+
+/* ==== Tabel Styling ==== */
+.vehicle-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.vehicle-table th,
+.vehicle-table td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #e0eaff; /* Border biru sangat muda */
+}
+
+/* Header tabel warna Biru Gradient */
+.vehicle-table th {
+  background: linear-gradient(45deg, #0072ff, #00c6ff);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff; /* Teks Putih agar kontras */
+}
+
+/* Alternating rows (Zebra Striping) */
+.vehicle-table tr:nth-child(even) {
+  background-color: #f0f8ff; /* Alice Blue (Biru sangat pudar) */
+}
+
+/* Hover effect */
+.vehicle-table tr:hover {
+  background-color: #e0f2ff; /* Biru sedikit lebih terang saat hover */
+  color: #005bb5;
+}
+
+/* Teks sel */
+.vehicle-table td {
+  color: #4b6cb7;
+}
+
+/* =========================================
+   Form Peminjaman (Kolom Kanan)
+   ========================================= */
+.booking-form {
+  flex: 1;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  /* Shadow biru lembut sama dengan tabel */
+  box-shadow: 0 10px 30px rgba(0, 114, 255, 0.1);
+  border: 1px solid #e6f2ff;
+}
+
+/* Judul Form */
+.booking-form h2 {
+  text-align: center;
+  color: #0072ff; /* Biru Utama */
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* Label */
+.booking-form label {
+  color: #4b6cb7;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Input dan Select */
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  color: #2c3e50;
+  background: #f9fbff; /* Background input agak biru dikit */
+  border: 1px solid #dce5ff; /* Border biru muda */
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #00c6ff;
+  box-shadow: 0 0 8px rgba(0, 198, 255, 0.3); /* Glow biru */
+}
+
+/* Placeholder */
+.booking-form input::placeholder {
+  color: #aab7c4;
+}
+
+/* =========================================
+   Responsif (Mobile)
+   ========================================= */
+@media (max-width: 900px) {
+  .booking-layout {
+    flex-direction: column;
+  }
+
+  .vehicle-table,
+  .booking-form {
+    width: 100%;
+  }
+
+  .vehicle-table {
+    margin-bottom: 20px;
+  }
+}

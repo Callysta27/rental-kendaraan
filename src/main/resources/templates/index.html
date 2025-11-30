@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoRent - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/footer.css}" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a th:href="@{/index}" class="logo">GoRent</a>
+        <ul class="nav-links">
+          <li><a th:href="@{/index}" class="active">Home</a></li>
+          <li><a th:href="@{/booking}">Booking</a></li>
+          <li><a th:href="@{/contact}">Contact</a></li>
+          <li><a th:href="@{/open}">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div class="container">
+      <div class="hero">
+        <h1>Find Your Perfect Ride</h1>
+        <p>
+          Nikmati Pengalaman Rental Kendaraan yang Aman, Nyaman, dan Terpercaya.
+        </p>
+        <a th:href="@{/booking}" class="btn">Book Now</a>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🚌</div>
+          <h3>Bus</h3>
+          <p>
+            Bus nyaman untuk perjalanan jarak jauh dengan fasilitas lengkap.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚗</div>
+          <h3>Mobil</h3>
+          <p>Mobil yang siap digunakan untuk berbagai aktivitas Anda.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏍️</div>
+          <h3>Motor</h3>
+          <p>Motor untuk perjalanan ringan dan fleksibel.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-left">
+          <h3>GoRent</h3>
+          <p>Providing the best vehicle rental service for your journey.</p>
+        </div>
+        <div class="footer-center">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-right">
+          <h4>Contact Us</h4>
+          <p>Email: support@gorent.com</p>
+          <p>Phone: +62 812-3456-7890</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 GoRent. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+    const logoutBtn = document.getElementById("logout-btn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        const confirmLogout = confirm("Apakah Anda yakin ingin logout?");
+        if (confirmLogout) {
+          window.location.href = "open.html";
+        }
+      });
+    }
+  </script>
+  </body>
+</html>

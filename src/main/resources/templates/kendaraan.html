@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoRent - Kelola Kendaraan</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+
+    <style>
+      /* CSS mengikuti class HTML asli */
+    </style>
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h1>GoRent Admin</h1>
+
+      <a href="#">Dashboard</a>
+
+      <!-- Dropdown Kendaraan -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Kendaraan</a>
+        <div class="dropdown-content">
+          <a th:href="@{/Mobil}">Kelola Mobil</a>
+          <a th:href="@{/Motor}">Kelola Motor</a>
+          <a th:href="@{/Bus}">Kelola Bus</a>
+          <a th:href="@{/kendaraan}" class="active">Kelola Semua Kendaraan</a>
+        </div>
+      </div>
+
+      <!-- Dropdown Pengguna -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Pengguna</a>
+        <div class="dropdown-content">
+          <a th:href="@{/pengelola}">Kelola Pengelola</a>
+          <a th:href="@{/Penyewa}">Kelola Penyewa</a>
+        </div>
+      </div>
+
+      <a th:href="@{/transaksi}">Kelola Transaksi</a>
+      <a th:href="@{/contact/pesan}">Kelola Pesan</a>
+      <a th:href="@{/login}">Logout</a>
+    </div>
+
+    <div class="container">
+      <section id="kelola" class="card">
+
+        <!-- TABEL KENDARAAN -->
+        <table id="vehicle-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>ID Kendaraan</th>
+              <th>Nama Kendaraan</th>
+              <th>Warna</th>
+              <th>Model</th>
+              <th>Tahun</th>
+              <th>Transmisi</th>
+              <th>BBM (L)</th>
+              <th>Bagasi (L)</th>
+              <th>Harga/Hari</th>
+              <th>Jenis</th>
+            </tr>
+          </thead>
+
+          <tbody th:each="d, no : ${kendaraanList}">
+            <tr>
+              <td th:text="${no.count}"></td>
+              <td th:text="${d.KendaraanId}" style="font-weight: bold"></td>
+              <td th:text="${d.namaKendaraan}"></td>
+              <td th:text="${d.warnaKendaraan}"></td>
+              <td th:text="${d.modelKendaraan}"></td>
+              <td th:text="${d.tahunProduksi}"></td>
+              <td th:text="${d.modelTransmisi}"></td>
+              <td th:text="${d.kapasitasBahanBakar}"></td>
+              <td th:text="${d.kapasitasBagasi}"></td>
+
+              <td th:text="${'Rp ' + T(java.lang.String).format('%,d', d.hargaSewaHarian).replace(',', '.')}"></td>
+
+              <td th:text="${d.tipe}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div id="notif" class="notif">✅ Data kendaraan berhasil ditambahkan!</div>
+
+    <script>
+      document.querySelectorAll(".dropdown-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("active");
+        });
+      });
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelola Bus</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h1>GoRent Admin</h1>
+
+      <a th:href="@{/index2}">Dashboard</a>
+
+      <!-- Dropdown Kendaraan -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Kendaraan</a>
+        <div class="dropdown-content">
+          <a th:href="@{/Mobil}">Kelola Mobil</a>
+          <a th:href="@{/Motor}">Kelola Motor</a>
+          <a th:href="@{/Bus}" class="active">Kelola Bus</a>
+          <a th:href="@{/kendaraan}">Kelola Semua Kendaraan</a>
+        </div>
+      </div>
+
+      <!-- Dropdown Pengguna -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Pengguna</a>
+        <div class="dropdown-content">
+          <a th:href="@{/pengelola}">Kelola Pengelola</a>
+          <a th:href="@{/penyewa}">Kelola Penyewa</a>
+          <a th:href="@{/aktor}">Kelola Semua Akun</a>
+        </div>
+      </div>
+
+      <a th:href="@{/transaksi}">Kelola Transaksi</a>
+      <a th:href="@{/login}">Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+      <h2>Kelola Data Bus</h2>
+
+      <!-- FORM BUS -->
+      <div class="card">
+        <form
+          th:action="@{/Bus/save}"
+          method="post"
+          th:object="${busInfo}"
+          class="form-grid"
+        >
+          <input type="hidden" th:field="*{KendaraanId}" />
+
+          <div class="form-group">
+            <label>Nama Kendaraan</label>
+            <input type="text" th:field="*{namaKendaraan}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Warna Kendaraan</label>
+            <input type="text" th:field="*{warnaKendaraan}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Model Kendaraan</label>
+            <input type="text" th:field="*{modelKendaraan}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Tahun Produksi</label>
+            <input type="number" th:field="*{tahunProduksi}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Transmisi</label>
+            <input type="text" th:field="*{modelTransmisi}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Kapasitas Bahan Bakar</label>
+            <input type="number" th:field="*{kapasitasBahanBakar}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Kapasitas Bagasi</label>
+            <input type="number" th:field="*{kapasitasBagasi}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Harga Sewa Harian</label>
+            <input type="number" th:field="*{hargaSewaHarian}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Kapasitas Penumpang</label>
+            <input type="number" th:field="*{kapasitasPenumpang}" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TABLE BUS -->
+      <div class="card">
+        <h3>Daftar Bus</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>Warna</th>
+              <th>Model</th>
+              <th>Tahun</th>
+              <th>Transmisi</th>
+              <th>Bahan Bakar</th>
+              <th>Bagasi</th>
+              <th>Penumpang</th>
+              <th>Harga</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="bus : ${busList}">
+              <td th:text="${bus.KendaraanId}"></td>
+              <td th:text="${bus.namaKendaraan}"></td>
+              <td th:text="${bus.warnaKendaraan}"></td>
+              <td th:text="${bus.modelKendaraan}"></td>
+              <td th:text="${bus.tahunProduksi}"></td>
+              <td th:text="${bus.modelTransmisi}"></td>
+              <td th:text="${bus.kapasitasBahanBakar}"></td>
+              <td th:text="${bus.kapasitasBagasi}"></td>
+              <td th:text="${bus.kapasitasPenumpang}"></td>
+              <td th:text="${bus.hargaSewaHarian}"></td>
+              <td>
+                <a
+                  th:href="@{/Bus/edit/{KendaraanId}(KendaraanId=${bus.KendaraanId})}"
+                  class="btn-edit"
+                  >Edit</a
+                >
+                <a
+                  th:href="@{/Bus/delete/{KendaraanId}(KendaraanId=${bus.KendaraanId})}"
+                  class="btn-delete"
+                  onclick="return confirm('Hapus Bus ini?')"
+                  >Delete</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".dropdown-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>

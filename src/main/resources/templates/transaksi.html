@@ -1,0 +1,222 @@
+<!-- khusus admin -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoRent - Kendaraan Sedang Disewa</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+  </head>
+
+  <body>
+       <div class="sidebar">
+      <h1>GoRent Admin</h1>
+
+      <a th:href="@{/index2}">Dashboard</a>
+
+      <!-- Dropdown Kendaraan -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Kendaraan</a>
+        <div class="dropdown-content">
+          <a th:href="@{/Mobil}">Kelola Mobil</a>
+          <a th:href="@{/Motor}">Kelola Motor</a>
+          <a th:href="@{/Bus}">Kelola Bus</a>
+          <a th:href="@{/kendaraan}">Kelola Semua Kendaraan</a>
+        </div>
+      </div>
+
+      <!-- Dropdown Pengguna -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Pengguna</a>
+        <div class="dropdown-content">
+          <a th:href="@{/pengelola}">Kelola Pengelola</a>
+          <a th:href="@{/penyewa}">Kelola Penyewa</a>
+          <a th:href="@{/aktor}">Kelola Semua Akun</a>
+        </div>
+      </div>
+
+      <a th:href="@{/transaksi}"class="active">Kelola Transaksi</a>
+      <a th:href="@{/contact/pesan}">Kelola Pesan</a>
+      <a th:href="@{/login}">Logout</a>
+    </div>
+
+    <div class="container">
+      <h2>Daftar Kendaraan yang Sedang Disewa</h2>
+
+      <!-- FORM PENGEMBALIAN -->
+      <div class="card" style="padding: 15px; margin-bottom: 20px">
+        <form
+          id="form-pengembalian"
+          action="/transaksi/pengembalian"
+          method="post"
+        >
+          <label>Kode Peminjaman:</label>
+          <input
+            type="text"
+            id="kode-peminjaman"
+            name="kode"
+            readonly
+            required
+          />
+
+          <label>Tanggal Pengembalian:</label>
+          <input
+            type="date"
+            id="tanggal-pengembalian"
+            name="tanggalPengembalian"
+            readonly
+            required
+          />
+
+          <label>Denda (otomatis):</label>
+          <input
+            type="number"
+            id="denda"
+            name="denda"
+            step="0.01"
+            value="0"
+            readonly
+          />
+
+          <label>Kondisi Kendaraan:</label>
+          <select id="kondisi" name="kondisi" required>
+            <option value="baik">Baik</option>
+            <option value="rusak_ringan">Rusak Ringan</option>
+            <option value="rusak_berat">Rusak Berat</option>
+          </select>
+
+          <button type="submit" class="btn-submit">Proses Pengembalian</button>
+        </form>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card current-loans">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode Peminjaman</th>
+              <th>Nama Penyewa</th>
+              <th>Nama Kendaraan</th>
+              <th>Model Kendaraan</th>
+              <th>Tanggal Pinjam</th>
+              <th>Tanggal Kembali</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+
+          <!-- Jika tidak ada data -->
+          <tbody th:if="${#lists.isEmpty(transaksiDisewa)}">
+            <tr>
+              <td colspan="7" style="text-align: center">
+                Tidak ada Penyewa Aktif
+              </td>
+            </tr>
+          </tbody>
+
+          <!-- Jika ada data -->
+          <tbody th:each="t : ${transaksiDisewa}">
+            <tr>
+              <td th:text="${t.kodePeminjaman}"></td>
+              <td th:text="${t.namaPenyewa}"></td>
+              <td th:text="${t.kendaraan.namaKendaraan}"></td>
+              <td th:text="${t.kendaraan.modelKendaraan}"></td>
+              <td th:text="${t.tanggalPinjam}"></td>
+              <td th:text="${t.tanggalKembali}"></td>
+
+              <td>
+                <span class="status ongoing" th:text="${t.status}"></span>
+              </td>
+
+              <td>
+                <a
+                  th:href="@{'/transaksi/formPengembalian?kode=' + ${t.kodePeminjaman}}"
+                  class="btn-kembali"
+                >
+                  Dikembalikan
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+
+      document.querySelectorAll(".dropdown-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("active");
+        });
+      });
+      const kodeInput = document.getElementById("kode-peminjaman");
+      const tanggalPinjamInput = document.getElementById(
+        "tanggal-pengembalian"
+      );
+      const dendaInput = document.getElementById("denda");
+      const kondisiSelect = document.getElementById("kondisi");
+      const formPengembalian = document.getElementById("form-pengembalian");
+      const kembaliButtons = document.querySelectorAll(".btn-kembali");
+
+      // Fungsi set denda otomatis sesuai kondisi
+      function updateDenda() {
+        let denda = 0;
+        if (kondisiSelect.value === "rusak_ringan") denda = 50000;
+        else if (kondisiSelect.value === "rusak_berat") denda = 200000;
+        dendaInput.value = denda;
+      }
+
+      kondisiSelect.addEventListener("change", updateDenda);
+
+      // Klik tombol Dikembalikan (untuk isi form)
+      kembaliButtons.forEach((btn) => {
+        btn.addEventListener("click", function (event) {
+          event.preventDefault();
+          const row = this.closest("tr");
+
+          kodeInput.value = row.children[0].innerText;
+          tanggalPinjamInput.value = row.children[4].innerText;
+
+          // Simpan harga per hari di input hidden atau dataset
+          kodeInput.dataset.harga = row.dataset.harga || 0;
+
+          // Reset kondisi & denda default
+          kondisiSelect.value = "baik";
+          dendaInput.value = 0;
+
+          formPengembalian.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Saat submit form Proses Pengembalian
+      formPengembalian.addEventListener("submit", function (event) {
+        event.preventDefault(); // hentikan submit sementara
+
+        updateDenda(); // update denda sesuai kondisi
+
+        // Hitung total sewa
+        const hargaPerHari = parseInt(kodeInput.dataset.harga) || 0;
+        const tanggalPinjam = new Date(tanggalPinjamInput.value);
+        const tanggalKembali = new Date(); // hari ini
+        const selisihHari =
+          Math.ceil((tanggalKembali - tanggalPinjam) / (1000 * 60 * 60 * 24)) ||
+          1;
+        const totalSewa = hargaPerHari * selisihHari;
+
+        // Notifikasi konfirmasi
+        const konfirmasi = confirm(
+          `⚠ Konfirmasi Pengembalian Kendaraan\n` +
+            `Kode Peminjaman: ${kodeInput.value}\n` +
+            `Jumlah Hari Sewa: ${selisihHari}\n` +
+            `Pembayaran Sisa: Rp ${totalSewa.toLocaleString("id-ID")}\n` +
+            `Denda: Rp ${dendaInput.value}\n\n` +
+            `Apakah ingin melanjutkan proses pengembalian?`
+        );
+
+        if (konfirmasi) {
+          formPengembalian.submit(); // lanjutkan submit
+        }
+      });
+    </script>
+  </body>
+</html>

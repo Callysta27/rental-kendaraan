@@ -1,0 +1,478 @@
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #2c3e50; 
+    /* Background biru sangat muda */
+    background-color: #f0f8ff; 
+    background-image: linear-gradient(180deg, #f0f8ff 0%, #e6f2ff 100%);
+    min-height: 100vh;
+}
+
+/* Navigation */
+nav {
+    /* Glassmorphism Putih Transparan */
+    background: rgba(255, 255, 255, 0.8);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    /* Gradient Text untuk Logo */
+    background: linear-gradient(45deg, #0072ff, #00c6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b6cb7; 
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00c6ff; 
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: transparent; 
+}
+
+/* Pop-up Overlay */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(75, 108, 183, 0.2); 
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Pop-up Box */
+.popup-box {
+    background: #ffffff; 
+    padding: 3rem;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 550px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 114, 255, 0.15); 
+    border: 2px solid #e0eaff;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    color: #0072ff; 
+}
+
+/* Popup Text */
+.brand-message {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0072ff;
+    margin-bottom: 1rem;
+}
+
+.popup-box h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.popup-box p {
+    color: #607d8b;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Popup Buttons */
+.popup-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap; /* Agar tombol turun ke bawah di layar kecil */
+}
+
+.btn-popup {
+    padding: 1rem 2.5rem;
+    /* Gradient Button */
+    background: linear-gradient(45deg, #0072ff, #00c6ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+    cursor: pointer;
+}
+
+.btn-popup:hover {
+    background: linear-gradient(45deg, #005bb5, #0099cc);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+}
+
+.btn-popup.btn-secondary {
+    background: #e0f2ff; 
+    color: #0072ff;
+}
+
+.btn-popup.btn-secondary:hover {
+    background: #d1e9ff;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    color: #ffffff;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 30px rgba(102, 166, 255, 0.3);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    margin-bottom: 30px;
+    color: #f0f8ff;
+}
+
+/* Main Button (di dalam Hero) */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: #ffffff; 
+    color: #4b6cb7; 
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.5);
+    background: #f0f8ff;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.feature-card {
+    background: #ffffff; 
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(149, 157, 165, 0.1); 
+    border: 1px solid #e6f2ff;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #66a6ff;
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #66a6ff; 
+}
+
+/* Forms (Generic) */
+.form-container {
+    max-width: 500px;
+    margin: 3rem auto;
+    background: #ffffff; 
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 114, 255, 0.1);
+    border: 1px solid #e0eaff;
+}
+
+.form-container h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #0072ff;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #4b6cb7;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.9rem;
+    background: #f9fbff; 
+    color: #333;
+    border: 2px solid #dce5ff;
+    border-radius: 8px;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #66a6ff;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(102, 166, 255, 0.1);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(45deg, #0072ff, #00c6ff);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 198, 255, 0.4);
+}
+
+/* ===== FORM PENGEMBALIAN (IMPROVED) ===== */
+
+/* Wrapper card untuk form pengembalian agar konsisten dengan desain atas */
+.card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(149, 157, 165, 0.1);
+    border: 1px solid #e6f2ff;
+    margin-bottom: 2rem;
+}
+
+.card form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: end;
+}
+
+.card form label {
+    display: block;
+    font-weight: 600;
+    color: #4b6cb7;
+    margin-bottom: 0.5rem;
+}
+
+.card form input,
+.card form select {
+    padding: 0.9rem;
+    border-radius: 8px;
+    border: 2px solid #dce5ff;
+    width: 100%;
+    background: #f9fbff;
+    transition: all 0.3s ease;
+}
+
+.card form input:focus,
+.card form select:focus {
+    outline: none;
+    border-color: #0072ff;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 114, 255, 0.1);
+}
+
+.card form .btn-submit {
+    grid-column: span 2;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    /* Menggunakan gradasi hijau agar tetap terlihat beda tapi modern */
+    background: linear-gradient(45deg, #28a745, #34ce57); 
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+}
+
+.card form .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+    background: linear-gradient(45deg, #218838, #28a745);
+}
+
+/* Responsive Fix untuk Form Pengembalian */
+@media (max-width: 768px) {
+    .card form {
+        grid-template-columns: 1fr; /* Stack menjadi 1 kolom di HP */
+    }
+    .card form .btn-submit {
+        grid-column: span 1;
+    }
+}
+
+/* ===== TABEL (IMPROVED) ===== */
+
+.current-loans {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    overflow-x: auto; /* Agar bisa discroll horizontal di HP */
+}
+
+.current-loans table {
+    width: 100%;
+    border-collapse: separate; /* Changed to separate for radius */
+    border-spacing: 0;
+    min-width: 600px; /* Mencegah tabel gepeng di layar kecil */
+}
+
+.current-loans th,
+.current-loans td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e0eaff;
+    text-align: left;
+}
+
+.current-loans th {
+    background: #eaf4ff; /* Biru sangat muda */
+    color: #0072ff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* Round corners for table header */
+.current-loans th:first-child {
+    border-top-left-radius: 8px;
+}
+.current-loans th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.current-loans tr:last-child td {
+    border-bottom: none;
+}
+
+.current-loans tr:hover td {
+    background-color: #f9fbff;
+}
+
+/* Status Badge */
+.status {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status.ongoing {
+    background: #fff3cd;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+/* Tombol Dikembalikan (Action Button) */
+.btn-kembali {
+    /* Menyesuaikan dengan gaya tema utama (Biru) */
+    background: linear-gradient(45deg, #0072ff, #00c6ff);
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 114, 255, 0.2);
+    display: inline-block;
+}
+
+.btn-kembali:hover {
+    background: linear-gradient(45deg, #005bb5, #0099cc);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 114, 255, 0.3);
+}

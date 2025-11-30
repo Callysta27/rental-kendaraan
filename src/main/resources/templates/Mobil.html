@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoRent - Kelola Mobil</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+      <h1>GoRent Admin</h1>
+
+      <a th:href="@{/index2}">Dashboard</a>
+
+      <!-- Dropdown Kendaraan -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Kendaraan</a>
+        <div class="dropdown-content">
+          <a th:href="@{/Mobil}" class="active">Kelola Mobil</a>
+          <a th:href="@{/Motor}">Kelola Motor</a>
+          <a th:href="@{/Bus}">Kelola Bus</a>
+          <a th:href="@{/kendaraan}">Kelola Semua Kendaraan</a>
+        </div>
+      </div>
+
+      <!-- Dropdown Pengguna -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-btn">Kelola Pengguna</a>
+        <div class="dropdown-content">
+          <a th:href="@{/pengelola}">Kelola Pengelola</a>
+          <a th:href="@{/penyewa}">Kelola Penyewa</a>
+          <a th:href="@{/aktor}">Kelola Semua Akun</a>
+        </div>
+      </div>
+
+      <a th:href="@{/transaksi}">Kelola Transaksi</a>
+      <a th:href="@{/contact/pesan}">Kelola Pesan</a>
+      <a th:href="@{/login}">Logout</a>
+    </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <h2>Kelola Data Mobil</h2>
+
+    <!-- FORM TAMBAH / EDIT -->
+    <div class="card">
+      <form th:action="@{/Mobil/save}" method="post" th:object="${mobilInfo}" class="form-grid">
+        <input type="hidden" th:field="*{KendaraanId}">
+
+        <div class="form-group">
+          <label>Nama Kendaraan</label>
+          <input type="text" th:field="*{namaKendaraan}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Warna Kendaraan</label>
+          <input type="text" th:field="*{warnaKendaraan}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Model Kendaraan</label>
+          <input type="text" th:field="*{modelKendaraan}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Tahun Produksi</label>
+          <input type="number" th:field="*{tahunProduksi}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Model Transmisi</label>
+          <select th:field="*{modelTransmisi}" required>
+            <option value="Manual">Manual</option>
+            <option value="Automatic">Automatic</option>
+            <option value="CVT">CVT</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kapasitas Bahan Bakar</label>
+          <input type="number" th:field="*{kapasitasBahanBakar}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kapasitas Bagasi</label>
+          <input type="number" th:field="*{kapasitasBagasi}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Harga Sewa Harian</label>
+          <input type="number" th:field="*{hargaSewaHarian}" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- TABEL LIST MOBIL -->
+    <div class="card table-container">
+      <h3>Daftar Mobil</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Warna</th>
+            <th>Model</th>
+            <th>Tahun</th>
+            <th>Transmisi</th>
+            <th>Bahan Bakar</th>
+            <th>Bagasi</th>
+            <th>Harga Sewa</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="m : ${mobilList}">
+            <td th:text="${m.namaKendaraan}"></td>
+            <td th:text="${m.warnaKendaraan}"></td>
+            <td th:text="${m.modelKendaraan}"></td>
+            <td th:text="${m.tahunProduksi}"></td>
+            <td th:text="${m.modelTransmisi}"></td>
+            <td th:text="${m.kapasitasBahanBakar}"></td>
+            <td th:text="${m.kapasitasBagasi}"></td>
+            <td th:text="${m.hargaSewaHarian}"></td>
+            <td>
+              <a th:href="@{/Mobil/edit/{KendaraanId}(KendaraanId=${m.KendaraanId})}" class="btn-edit">Edit</a>
+              <a th:href="@{/Mobil/delete/{KendaraanId}(KendaraanId=${m.KendaraanId})}" class="btn-delete"
+                 onclick="return confirm('Hapus mobil ini?')">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Dropdown sidebar
+    document.querySelectorAll(".dropdown-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>

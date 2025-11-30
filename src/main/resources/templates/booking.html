@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoRent - Booking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/booking.css}" />
+    <style>
+      /* Tombol sewa default */
+      .btn-sewa {
+        background-color: #28a745; /* hijau */
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+      .btn-sewa:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+      }
+      .btn-sewa i {
+        font-size: 18px;
+        transition: transform 0.3s;
+      }
+      .btn-sewa:hover i {
+        transform: rotate(20deg);
+      }
+
+      /* Tombol Batalkan */
+      .btn-sewa.batal {
+        background-color: #dc3545;
+      }
+      .btn-sewa.batal:hover {
+        background-color: #c82333;
+      }
+
+      /* Style baris kendaraan dipinjam */
+      tr.dipinjam {
+        background-color: #e0e0e0 !important; /* abu-abu */
+        color: #888 !important;
+      }
+      tr.dipinjam td {
+        color: #888 !important;
+      }
+      tr.dipinjam .btn-sewa {
+        background-color: #888 !important; /* tombol juga abu-abu */
+        cursor: not-allowed !important;
+        opacity: 0.6 !important;
+        pointer-events: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a th:href="@{/index}" class="logo">GoRent</a>
+        <ul class="nav-links">
+          <li><a th:href="@{/index}">Home</a></li>
+          <li><a th:href="@{/booking}" class="active">Booking</a></li>
+          <li><a th:href="@{/contact}">Contact</a></li>
+          <li><a th:href="@{/open}">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- BOOKING FORM -->
+    <div class="form-container booking-form">
+      <h2>Form Peminjaman Kendaraan</h2>
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="vehicle-type">Jenis Kendaraan</label>
+          <select id="vehicle-type" name="vehicleType" required>
+            <option value="">Pilih jenis kendaraan</option>
+            <option value="bus">Bus</option>
+            <option value="mobil">Mobil</option>
+            <option value="motor">Motor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="start-date">Tanggal Mulai</label>
+          <input type="date" id="start-date" name="startDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="end-date">Tanggal Selesai</label>
+          <input type="date" id="end-date" name="endDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input
+            type="text"
+            id="name"
+            name="namaLengkap"
+            placeholder="Masukkan nama lengkap"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Alamat Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Masukkan email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Nomor Telepon</label>
+          <input
+            type="tel"
+            id="phone"
+            name="nomorTelepon"
+            placeholder="Masukkan nomor telepon"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="selected-vehicle">Kendaraan Dipilih</label>
+          <input
+            type="text"
+            id="selected-vehicle"
+            name="selectedVehicle"
+            placeholder="Belum memilih kendaraan"
+            readonly
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="total-harga">Total Harga</label>
+          <input type="text" id="total-harga" readonly placeholder="Rp 0" />
+        </div>
+
+        <button type="submit" class="btn-primary">Konfirmasi Peminjaman</button>
+      </form>
+    </div>
+
+    <!-- VEHICLE LIST -->
+    <div class="container">
+      <div class="booking-layout">
+        <div class="vehicle-table">
+          <h2>Daftar Kendaraan Tersedia</h2>
+          <table id="vehicle-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Kendaraan</th>
+                <th>Warna Kendaraan</th>
+                <th>Model Kendaraan</th>
+                <th>Tahun Produksi</th>
+                <th>Model Transmisi</th>
+                <th>Kapasitas Bahan Bakar</th>
+                <th>Kapasitas Bagasi</th>
+                <th>Harga Sewa (Harian)</th>
+                <th>Jenis Kendaraan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody th:each="d, no : ${kendaraanList}">
+              <tr
+                th:classappend="${d.status == 'dipinjam'} ? 'dipinjam'"
+                th:data-status="${d.status}"
+              >
+                <td th:text="${no.count}"></td>
+                <td th:text="${d.namaKendaraan}"></td>
+                <td th:text="${d.warnaKendaraan}"></td>
+                <td th:text="${d.modelKendaraan}"></td>
+                <td th:text="${d.tahunProduksi}"></td>
+                <td th:text="${d.modelTransmisi}"></td>
+                <td th:text="${d.kapasitasBahanBakar}"></td>
+                <td th:text="${d.kapasitasBagasi}"></td>
+                <td th:text="${d.hargaSewaHarian}"></td>
+                <td th:text="${d.tipe}"></td>
+                <td>
+                  <button
+                    class="btn-sewa"
+                    th:disabled="${d.status == 'dipinjam'}"
+                  >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span
+                      th:text="${d.status == 'dipinjam'} ? 'tidak tersedia' : 'Sewa'"
+                    ></span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const sewaButtons = document.querySelectorAll(".btn-sewa");
+        const selectedVehicleField =
+          document.getElementById("selected-vehicle");
+        const totalHargaField = document.getElementById("total-harga");
+        let selectedRow = null;
+        const btnIcon = '<i class="fa-solid fa-cart-plus"></i> ';
+
+        sewaButtons.forEach((btn) => {
+          const row = btn.closest("tr");
+
+          if (row.classList.contains("disewa")) {
+            btn.disabled = true;
+            btn.innerHTML = btnIcon + "Disewa";
+            btn.style.cursor = "not-allowed";
+            btn.style.opacity = "0.5";
+            return;
+          }
+
+          btn.addEventListener("click", function () {
+            if (this.classList.contains("batal")) {
+              this.classList.remove("batal");
+              this.innerHTML = btnIcon + "Sewa";
+              selectedRow = null;
+              selectedVehicleField.value = "";
+              totalHargaField.value = "";
+              return;
+            }
+
+            if (selectedRow) {
+              selectedRow.querySelector(".btn-sewa").classList.remove("batal");
+              selectedRow.querySelector(".btn-sewa").innerHTML =
+                btnIcon + "Sewa";
+            }
+
+            selectedRow = row;
+            this.classList.add("batal");
+            this.innerHTML = btnIcon + "Batalkan";
+
+            const nama = row.children[1].innerText;
+            const jenis = row.children[9].innerText;
+            const harga = row.children[8].innerText;
+            selectedVehicleField.value = `${nama} - ${jenis} (Rp ${harga}/hari)`;
+
+            updateTotal();
+          });
+        });
+
+        // Email default
+        const loginEmail = "jenn@gmail.com";
+        const emailInput = document.getElementById("email");
+        emailInput.value = loginEmail;
+        emailInput.readOnly = true;
+
+        const startDateInput = document.getElementById("start-date");
+        const endDateInput = document.getElementById("end-date");
+
+        function getHargaPerHari() {
+          if (!selectedVehicleField.value) return 0;
+          const parts = selectedVehicleField.value.split(" (Rp ");
+          return parseInt(parts[1].split("/hari)")[0].replace(/\./g, ""));
+        }
+
+        function hitungHari() {
+          const mulai = new Date(startDateInput.value);
+          const selesai = new Date(endDateInput.value);
+          if (
+            !mulai ||
+            !selesai ||
+            !startDateInput.value ||
+            !endDateInput.value
+          )
+            return 0;
+          const hari = (selesai - mulai) / (1000 * 60 * 60 * 24);
+          return hari < 1 ? 0 : hari;
+        }
+
+        function updateTotal() {
+          const total = getHargaPerHari() * hitungHari();
+          totalHargaField.value =
+            total > 0 ? "Rp " + total.toLocaleString("id-ID") : "";
+        }
+
+        startDateInput.addEventListener("change", updateTotal);
+        endDateInput.addEventListener("change", updateTotal);
+
+        const bookingForm = document.querySelector(".booking-form form");
+        bookingForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!selectedVehicleField.value) {
+            alert("⚠ Silakan pilih kendaraan terlebih dahulu!");
+            return;
+          }
+          const namaUser = document.getElementById("name").value;
+          const email = emailInput.value;
+          const mulai = startDateInput.value;
+          const selesai = endDateInput.value;
+          const parts = selectedVehicleField.value.split(" (Rp ");
+          const kendaraanParts = parts[0].split(" - ");
+          const jenisKendaraan = kendaraanParts[1];
+          const hargaPerHari = parseInt(
+            parts[1].split("/hari)")[0].replace(/\./g, "")
+          );
+          const totalHarga = hargaPerHari * hitungHari();
+          const url = `/invoice?nama=${encodeURIComponent(
+            namaUser
+          )}&jenisKendaraan=${encodeURIComponent(
+            jenisKendaraan
+          )}&tanggalPinjam=${encodeURIComponent(
+            mulai
+          )}&tanggalKembali=${encodeURIComponent(
+            selesai
+          )}&harga=${encodeURIComponent(totalHarga)}&email=${encodeURIComponent(
+            email
+          )}`;
+          window.location.href = url;
+        });
+
+        // Filter jenis kendaraan
+        const selectJenis = document.getElementById("vehicle-type");
+        const rows = document.querySelectorAll("#vehicle-table tbody tr");
+        selectJenis.addEventListener("change", function () {
+          const jenisDipilih = this.value.toLowerCase();
+          rows.forEach((row) => {
+            const jenisKendaraan = row.children[9].innerText.toLowerCase();
+            row.style.display =
+              jenisDipilih === "" || jenisKendaraan === jenisDipilih
+                ? ""
+                : "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

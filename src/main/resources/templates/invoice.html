@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoRent - Invoice</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/invoice.css" />
+  </head>
+  <body>
+    <div class="invoice-container">
+      <h1>Invoice Peminjaman</h1>
+
+      <div class="invoice-card">
+        <div class="invoice-header">
+          <h2>
+            Kode Peminjaman: <span th:text="${kodePeminjaman}">#GRXXXX</span>
+          </h2>
+          <p th:text="'Tanggal: ' + ${tanggalSekarang}">Tanggal:</p>
+        </div>
+
+        <div class="invoice-body">
+          <table>
+            <tr>
+              <th>Nama Penyewa</th>
+              <td th:text="${nama}"></td>
+            </tr>
+            <tr>
+              <th>Jenis Kendaraan</th>
+              <td th:text="${jenisKendaraan}"></td>
+            </tr>
+            <tr>
+              <th>Tanggal Pinjam</th>
+              <td th:text="${tanggalPinjam}"></td>
+            </tr>
+            <tr>
+              <th>Tanggal Kembali</th>
+              <td th:text="${tanggalKembali}"></td>
+            </tr>
+            <tr>
+              <th>Durasi</th>
+              <td th:text="${durasiHari} + ' Hari'"></td>
+            </tr>
+            <tr>
+              <th>Total Biaya</th>
+              <td><strong th:text="${totalBiayaFormatted}"></strong></td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="invoice-footer">
+          <p>Terima kasih telah menggunakan layanan <span>GoRent</span>.</p>
+          <p>
+            Hubungi kami di
+            <a href="mailto:support@gorent.com">support@gorent.com</a> jika ada
+            pertanyaan.
+          </p>
+
+          <button onclick="window.print()" class="btn-print">
+            🧾 Cetak Invoice
+          </button>
+
+          <!-- FORM POST ke controller -->
+          <form id="approveForm" th:action="@{/transaksi/simpan}" method="post">
+            <input
+              type="hidden"
+              name="kodePeminjaman"
+              th:value="${kodePeminjaman}"
+            />
+            <input type="hidden" name="nama" th:value="${nama}" />
+            <input
+              type="hidden"
+              name="jenisKendaraan"
+              th:value="${jenisKendaraan}"
+            />
+            <input
+              type="hidden"
+              name="tanggalPinjam"
+              th:value="${tanggalPinjam}"
+            />
+            <input
+              type="hidden"
+              name="tanggalKembali"
+              th:value="${tanggalKembali}"
+            />
+            <input type="hidden" name="durasiHari" th:value="${durasiHari}" />
+            <input type="hidden" name="totalBiaya" th:value="${totalBiaya}" />
+            <input type="hidden" name="status" value="disewa" />
+
+            <button type="submit" class="btn-print" style="background: #28a745">
+              ✔ Setujui Peminjaman
+            </button>
+          </form>
+
+          <a href="/" class="btn-back">← Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const approveForm = document.getElementById("approveForm");
+
+        approveForm.addEventListener("submit", function (event) {
+          event.preventDefault(); // hentikan submit sementara
+          alert("✅ Kendaraan Siap Diambil!");
+          this.submit(); // lanjut submit setelah alert
+        });
+      });
+    </script>
+  </body>
+</html>

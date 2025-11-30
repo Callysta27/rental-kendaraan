@@ -1,0 +1,101 @@
+/* ==== FOOTER STYLE ==== */
+footer {
+  /* Ganti background gelap jadi putih dengan gradasi sangat halus */
+  background: linear-gradient(to bottom, #ffffff 0%, #f0f8ff 100%);
+  /* Beri border atas agar terpisah dari konten body */
+  border-top: 1px solid #e6f2ff;
+  color: #4b6cb7; /* Text abu-biru agar terbaca di background terang */
+  padding: 50px 0 20px;
+  margin-top: 60px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+  gap: 30px;
+}
+
+/* Bagian Judul Kiri */
+.footer-left h3 {
+  font-size: 1.8em;
+  font-weight: 800;
+  /* Gunakan warna biru utama */
+  color: #0072ff;
+  margin-bottom: 15px;
+  letter-spacing: -0.5px;
+}
+
+.footer-left p {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: #607d8b; /* Slate gray (abu kebiruan) */
+}
+
+/* Judul Kolom Tengah & Kanan */
+.footer-center h4,
+.footer-right h4 {
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #0072ff; /* Biru Utama */
+}
+
+.footer-center ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-center ul li {
+  margin-bottom: 10px;
+}
+
+/* Link Navigasi Footer */
+.footer-center ul li a {
+  text-decoration: none;
+  color: #607d8b; /* Abu kebiruan */
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.footer-center ul li a:hover {
+  color: #00c6ff; /* Biru cerah saat hover */
+  padding-left: 5px; /* Efek geser sedikit saat hover */
+}
+
+.footer-right p {
+  font-size: 0.95em;
+  margin-bottom: 10px;
+  color: #607d8b;
+}
+
+/* Footer Bottom (Copyright) */
+.footer-bottom {
+  text-align: center;
+  /* Garis pemisah warna biru sangat muda */
+  border-top: 1px solid #e6f2ff; 
+  margin-top: 40px;
+  padding-top: 20px;
+  color: #9ca3af; /* Abu lembut */
+  font-size: 0.9em;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .footer-left,
+  .footer-center,
+  .footer-right {
+    width: 100%;
+  }
+}

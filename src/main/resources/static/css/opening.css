@@ -1,0 +1,128 @@
+/* ===================== */
+/* GLOBAL FONT + COLORS  */
+/* ===================== */
+
+:root {
+  --text-light: #ffffff;
+  --text-sub: #d2d8e6;
+  --accent-gold: #f7c567;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif; /* FONT BARU */
+}
+
+/* ===================== */
+/* OPENING PAGE — DARK BLUE PREMIUM */
+/* ===================== */
+
+body.opening {
+  height: 100vh;
+  background: linear-gradient(135deg, #062d6b, #0d47a1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-light);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Glowing Orbs */
+body.opening::before,
+body.opening::after {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  animation: orbFloat 8s infinite ease-in-out alternate;
+}
+
+body.opening::before {
+  top: -120px;
+  left: -100px;
+  background: rgba(13, 71, 161, 0.55);
+}
+
+.opening .center-content h1 span {
+  color: #f7c567 !important; /* premium gold */
+}
+
+
+body.opening::after {
+  bottom: -120px;
+  right: -100px;
+  background: rgba(247, 197, 103, 0.45);
+}
+
+/* Floating animation */
+@keyframes orbFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(40px); }
+}
+
+/* Glass container */
+.opening .center-content {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 65px 85px;
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  animation: fadeUp 1.3s ease-out;
+  box-shadow: 
+      0 10px 40px rgba(0, 0, 0, 0.3),
+      inset 0 0 25px rgba(255, 255, 255, 0.05);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.opening .center-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.opening .center-content h1 span {
+  color: #7fa6ff; /* premium soft blue */
+}
+
+.opening .center-content p {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* Button */
+.opening .btn-main {
+  margin-top: 30px;
+  padding: 13px 40px;
+  background: linear-gradient(135deg, #0d47a1, #547bbd);
+  color: white;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.opening .btn-main:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(13, 32, 68, 0.55);
+}

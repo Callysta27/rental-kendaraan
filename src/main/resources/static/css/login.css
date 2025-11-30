@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  /* Ubah glass effect jadi putih transparan */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  
+  /* Warna Tema Baru (Biru Langit) */
+  --primary: #0072ff;        /* Biru Utama */
+  --primary-gradient: #00c6ff; /* Biru Cyan untuk gradasi */
+  
+  /* Warna Teks (Gelap agar terbaca di background putih) */
+  --text-main: #2c3e50;      /* Abu Tua Gelap */
+  --text-soft: #607d8b;      /* Abu Kebiruan */
+  --input-bg: #f0f8ff;       /* Background input sangat muda */
+}
+
+/* =============== GENERAL =============== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  /* Background Gradient Biru Segar */
+  background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Glowing Animated Orbs (Bola-bola cahaya background) */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  animation: float 8s infinite ease-in-out alternate;
+}
+
+body::before {
+  top: -100px;
+  left: -100px;
+  background: rgba(255, 255, 255, 0.4); /* Glow Putih */
+}
+
+body::after {
+  bottom: -100px;
+  right: -100px;
+  background: rgba(0, 198, 255, 0.3); /* Glow Cyan */
+}
+
+/* Orb animation */
+@keyframes float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(40px); }
+}
+
+/* =============== LOGIN BOX =============== */
+.login-box {
+  width: 380px;
+  padding: 45px 50px;
+  background: var(--glass-bg);
+  /* Efek kaca buram lebih kuat */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  /* Shadow biru lembut, bukan hitam */
+  box-shadow: 
+      0 20px 60px rgba(0, 114, 255, 0.2),
+      inset 0 0 20px rgba(255, 255, 255, 0.5);
+  text-align: center;
+  animation: fadeUp 1s ease;
+}
+
+/* Card entrance animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============== TITLE =============== */
+h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  /* Judul Biru */
+  color: var(--primary); 
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-bottom: 30px;
+}
+
+.subtitle span {
+  color: var(--primary-gradient);
+  font-weight: 600;
+}
+
+/* =============== INPUT =============== */
+.form-group {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+label {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  font-weight: 500;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  /* Border halus biru muda */
+  border: 1px solid #dce5ff;
+  /* Background input terang */
+  background: var(--input-bg);
+  color: var(--text-main);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+input::placeholder {
+  color: #aab7c4;
+}
+
+input:focus {
+  background: #ffffff;
+  border-color: var(--primary-gradient);
+  outline: none;
+  /* Glow biru saat diklik */
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+}
+
+/* =============== BUTTON =============== */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 50px; /* Tombol Kapsul Modern */
+  /* Gradient Biru ke Cyan */
+  background: linear-gradient(135deg, var(--primary), var(--primary-gradient));
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+}
+
+.btn-login:hover {
+  transform: translateY(-2px); /* Naik sedikit saat hover */
+  box-shadow: 0 8px 25px rgba(0, 114, 255, 0.4);
+}
+
+/* =============== FOOTER =============== */
+.form-footer {
+  margin-top: 25px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.form-footer a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+  color: var(--primary-gradient);
+}

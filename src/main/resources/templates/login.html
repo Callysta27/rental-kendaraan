@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoRent - Login</title>
+  <link rel="stylesheet" th:href="@{/css/login.css}" />
+  <script th:src="@{/js/pass.js}"></script>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Welcome Back 👋</h2>
+      <p class="subtitle">Login to continue your journey with <span>GoRent</span></p>
+
+      <form th:action="@{/validateLogin}" method="post" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+
+      <!-- menampilkan error jika ada -->
+      <p th:if="${error}" th:text="${error}" style="color: red"></p>
+
+      <p class="form-footer">
+        Don’t have an account? 
+        <a th:href="@{/signup}">Sign Up</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

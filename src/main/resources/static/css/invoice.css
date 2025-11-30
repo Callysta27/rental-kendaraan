@@ -1,0 +1,125 @@
+/* ================= INVOICE PAGE STYLE ================= */
+
+body {
+  /* Background Biru Muda (Sama dengan tema Global) */
+  background-color: #f0f8ff;
+  background-image: linear-gradient(180deg, #f0f8ff 0%, #e6f2ff 100%);
+  font-family: "Poppins", sans-serif;
+  color: #2c3e50; /* Text Abu Tua */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.invoice-container {
+  width: 80%;
+  max-width: 700px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  /* Shadow Biru Lembut & Border Tipis */
+  box-shadow: 0 10px 30px rgba(0, 114, 255, 0.1);
+  border: 1px solid #e0eaff;
+  animation: fadeIn 0.8s ease;
+}
+
+.invoice-container h1 {
+  text-align: center;
+  color: #0072ff; /* Judul Biru Utama */
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.invoice-card {
+  /* Garis Atas Biru Cerah */
+  border-top: 4px solid #00c6ff;
+  padding-top: 10px;
+}
+
+.invoice-header {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.invoice-header span {
+  color: #0072ff; /* Aksen Biru */
+  font-weight: 600;
+}
+
+.invoice-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.invoice-body th {
+  text-align: left;
+  width: 40%;
+  padding: 12px 10px;
+  color: #4b6cb7; /* Header Tabel Biru Medium */
+  font-weight: 600;
+  border-bottom: 2px solid #e6f2ff; /* Garis pemisah header */
+}
+
+.invoice-body td {
+  padding: 12px 10px;
+  color: #2c3e50; /* Isi tabel gelap */
+  border-bottom: 1px solid #f0f8ff; /* Garis pemisah baris tipis */
+}
+
+/* Highlight baris terakhir (Total) */
+.invoice-body tr:last-child td {
+  border-bottom: none;
+  font-weight: bold;
+  color: #0072ff;
+}
+
+.invoice-footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px dashed #dce5ff;
+}
+
+.invoice-footer span {
+  color: #0072ff;
+  font-weight: 700;
+}
+
+/* Tombol */
+.btn-print,
+.btn-back {
+  display: inline-block;
+  /* Gradient Biru ke Cyan */
+  background: linear-gradient(45deg, #0072ff, #00c6ff);
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  margin: 15px 8px 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0, 114, 255, 0.2);
+}
+
+.btn-print:hover,
+.btn-back:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(45deg, #005bb5, #0099cc);
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.3);
+}
+
+/* Animasi Masuk */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
